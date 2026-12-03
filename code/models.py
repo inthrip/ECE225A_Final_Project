@@ -13,7 +13,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-from config import FEATURES, GROUP_ORDER, RNG
+from config import (BINARY_COVARIATES, FEATURES, GROUP_ORDER, NUMERIC_COVARIATES, RNG,
+                    SEVERITY_COLUMN, SEVERITY_SCALES)
+from stat_tests import multipletests
 
 
 class SingleFeatureRule(BaseEstimator, ClassifierMixin):
@@ -73,55 +75,165 @@ def evaluate(models, X, y):
     return pd.DataFrame(rows), preds
 
 
-def confound_analysis(st, meta, models, y, outdir):
-    # merge only the covariates, so metadata columns such as 'group' don't collide with st
-    meta = meta[["subject"] + [c for c in ("age", "gait_speed") if c in meta]]
-    st = st.merge(meta, on="subject", how="left")
-    covs = [c for c in ("age", "gait_speed") if c in st and st[c].notna().sum() > 10]
-    if not covs:
-        print("No usable age / gait_speed columns in metadata; skipping confound analysis.")
-        return
-    print(f"\nCovariates available: {covs}")
-    # (a) do covariates differ by group?  correlate with each feature?
-    rows = []
+# ---------------------------------------------------------------- Part 6: confounding
+#
+# Missing metadata is handled by exclusion, never imputation: each analysis uses the
+# subjects that have every covariate it needs, and reports that n.  Imputing a pooled
+# mean/median would pull those subjects toward the other groups (covariates differ by
+# group), and imputing a group-specific value would use the label being tested.
+
+def prepare_covariates(meta):
+    """Numeric covariates as-is, binary ones coded 0/1. Returns (table, covariate names)."""
+    out = meta[["subject"]].copy()
+    covs = []
+    for c in NUMERIC_COVARIATES:
+        if c in meta:
+            out[c] = pd.to_numeric(meta[c], errors="coerce")
+            covs.append(c)
+    for c, (name, one) in BINARY_COVARIATES.items():
+        if c in meta:
+            v = meta[c].astype("string").str.strip().str.lower()
+            out[name] = np.where(v.isna(), np.nan, (v == one).astype(float))
+            covs.append(name)
+    covs = [c for c in covs if out[c].notna().sum() > 10]
+    return out, covs
+
+
+def perm_chi2(groups, values, n_perm=10000):
+    """Chi-square test of group x binary covariate with a permutation p-value (small cells)."""
+    gi = pd.factorize(np.asarray(groups))[0]
+    v = np.asarray(values).astype(int)
+    k = gi.max() + 1
+
+    def chi2(vals):
+        tab = np.zeros((k, 2))
+        np.add.at(tab, (gi, vals), 1)
+        exp = tab.sum(1, keepdims=True) * tab.sum(0, keepdims=True) / tab.sum()
+        return ((tab - exp) ** 2 / exp).sum()
+
+    obs = chi2(v)
+    cnt = 0
+    for _ in range(n_perm):
+        RNG.shuffle(v)
+        cnt += chi2(v) >= obs - 1e-12
+    return obs, (cnt + 1) / (n_perm + 1)
+
+
+def covariate_associations(d, covs, n_perm=10000):
+    """(a) Does each covariate differ by group, and does it track each stride feature?"""
+    group_rows, feat_rows = [], []
     for c in covs:
-        samples = [st.loc[st.group == g, c].dropna() for g in GROUP_ORDER]
-        rows.append({"covariate": c, "test": "KW across groups",
-                     "stat": stats.kruskal(*samples).statistic, "p": stats.kruskal(*samples).pvalue})
+        sub = d.dropna(subset=[c])
+        binary = set(sub[c].unique()) <= {0.0, 1.0}
+        if binary:
+            h, p = perm_chi2(sub["group"].values, sub[c].values, n_perm)
+            test = "chi-square across groups (permutation p)"
+        else:
+            h, p = stats.kruskal(*[sub.loc[sub.group == g, c] for g in GROUP_ORDER])
+            test = "KW across groups"
+        group_rows.append({"covariate": c, "test": test, "stat": h, "p": p, "n": len(sub)})
         for f in FEATURES:
-            d = st[[c, f]].dropna()
-            r, p = stats.spearmanr(d[c], d[f])
-            rows.append({"covariate": c, "test": f"Spearman with {f}", "stat": r, "p": p})
-    pd.DataFrame(rows).to_csv(outdir / "confound_associations.csv", index=False)
-    print(pd.DataFrame(rows).round(4).to_string(index=False))
+            s2 = sub.dropna(subset=[f])
+            if binary:
+                a, b = s2.loc[s2[c] == 1, f], s2.loc[s2[c] == 0, f]
+                u, p = stats.mannwhitneyu(a, b)
+                r = 2 * u / (len(a) * len(b)) - 1        # rank-biserial: > 0 means higher when c = 1
+                test = f"Mann-Whitney (rank-biserial r) with {f}"
+            else:
+                r, p = stats.spearmanr(s2[c], s2[f])
+                test = f"Spearman with {f}"
+            feat_rows.append({"covariate": c, "test": test, "stat": r, "p": p, "n": len(s2)})
+    g, f = pd.DataFrame(group_rows), pd.DataFrame(feat_rows)
+    g["q_bh"] = multipletests(g["p"], method="fdr_bh")[1]      # BH within each family of tests
+    f["q_bh"] = multipletests(f["p"], method="fdr_bh")[1]
+    return pd.concat([g, f], ignore_index=True)
 
-    # (b) feature group-differences before vs after regressing out the covariates
-    d = st.dropna(subset=covs).copy()
-    Z = np.column_stack([np.ones(len(d))] + [d[c].values for c in covs])
+
+def adjusted_kw(d, covs):
+    """(b) Kruskal-Wallis on each feature before vs after regressing out covariates.
+    Done for each covariate alone and for all of them together; raw and adjusted p use the same subjects."""
     rows = []
-    for f in FEATURES:
-        beta, *_ = np.linalg.lstsq(Z, d[f].values, rcond=None)
-        d[f + "_resid"] = d[f].values - Z @ beta
-        p0 = stats.kruskal(*[d.loc[d.group == g, f] for g in GROUP_ORDER]).pvalue
-        p1 = stats.kruskal(*[d.loc[d.group == g, f + "_resid"] for g in GROUP_ORDER]).pvalue
-        rows.append({"feature": f, "p_kw_raw": p0, "p_kw_adjusted": p1})
-    adj = pd.DataFrame(rows)
-    adj.to_csv(outdir / "confound_adjusted_kw.csv", index=False)
-    print("\nKruskal-Wallis before vs after removing linear effect of", covs)
-    print(adj.round(4).to_string(index=False))
+    for adj in [[c] for c in covs] + [covs]:
+        sub = d.dropna(subset=adj)
+        Z = np.column_stack([np.ones(len(sub))] + [sub[c].values for c in adj])
+        for f in FEATURES:
+            s2 = sub.dropna(subset=[f])
+            Zf = Z[sub[f].notna().values]
+            beta, *_ = np.linalg.lstsq(Zf, s2[f].values, rcond=None)
+            resid = s2[f].values - Zf @ beta
+            p0 = stats.kruskal(*[s2.loc[s2.group == g, f] for g in GROUP_ORDER]).pvalue
+            p1 = stats.kruskal(*[resid[(s2.group == g).values] for g in GROUP_ORDER]).pvalue
+            rows.append({"feature": f, "adjusted_for": "all" if len(adj) > 1 else adj[0],
+                         "n": len(s2), "p_kw_raw": p0, "p_kw_adjusted": p1})
+    return pd.DataFrame(rows)
 
-    # (c) classification: covariates alone, and features + covariates
-    d = d.reset_index(drop=True)
-    yd = d["group"].values
+
+def confound_models_table(d, covs, models):
+    """(c) Leave-one-person-out logistic regression with and without covariates.
+    All rows use the same subjects (complete on every covariate) so they are comparable."""
+    sub = d.dropna(subset=covs).reset_index(drop=True)
+    yd = sub["group"].values
     lr = models["Logistic regression"]
+    inputs = ([(f"{c} only", [c]) for c in covs] + [("All covariates only", covs),
+              ("Stride features", FEATURES)] +
+              [(f"Stride features + {c}", FEATURES + [c]) for c in covs] +
+              [("Stride features + all covariates", FEATURES + covs)])
     res = []
-    for label, cols in [("Covariates only", covs), ("Stride features", FEATURES),
-                        ("Stride features + covariates", FEATURES + covs)]:
-        p = cross_val_predict(lr, d[cols].values, yd, cv=LeaveOneOut())
-        res.append({"inputs (logistic reg.)": label, "n": len(d),
+    for label, cols in inputs:
+        p = cross_val_predict(lr, sub[cols].values, yd, cv=LeaveOneOut())
+        res.append({"inputs (logistic reg.)": label, "n": len(sub),
                     "accuracy": (p == yd).mean(),
                     "balanced_acc": balanced_accuracy_score(yd, p)})
-    res = pd.DataFrame(res)
+    return pd.DataFrame(res)
+
+
+def severity_within_group(st, meta):
+    """Disease duration/severity vs each feature, separately within each disease group."""
+    if SEVERITY_COLUMN not in meta:
+        return None
+    d = st.merge(meta[["subject", SEVERITY_COLUMN]], on="subject", how="left")
+    rows = []
+    for g, scale in SEVERITY_SCALES.items():
+        sub = d[(d.group == g)].dropna(subset=[SEVERITY_COLUMN])
+        for f in FEATURES:
+            s2 = sub.dropna(subset=[f])
+            r, p = stats.spearmanr(s2[SEVERITY_COLUMN], s2[f])
+            rows.append({"group": g, "severity_scale": scale, "feature": f,
+                         "n": len(s2), "spearman_r": r, "p": p})
+    out = pd.DataFrame(rows)
+    out["q_bh"] = multipletests(out["p"], method="fdr_bh")[1]
+    return out
+
+
+def confound_analysis(st, meta, models, y, outdir, n_perm=10000):
+    cov_table, covs = prepare_covariates(meta)
+    if not covs:
+        print("No usable covariate columns in metadata; skipping confound analysis.")
+        return
+    d = st.merge(cov_table, on="subject", how="left")
+    n_missing = {c: int(d[c].isna().sum()) for c in covs if d[c].isna().any()}
+    print(f"\nCovariates checked: {covs}")
+    print(f"Subjects excluded per covariate for missing values: {n_missing or 'none'}")
+
+    assoc = covariate_associations(d, covs, n_perm)
+    assoc.to_csv(outdir / "confound_associations.csv", index=False)
+    print("\nCovariate vs group, and covariate vs feature (q_bh significant shown):")
+    print(assoc[assoc.test.str.contains("across groups") | (assoc.q_bh < 0.05)]
+          .round(4).to_string(index=False))
+
+    adj = adjusted_kw(d, covs)
+    adj.to_csv(outdir / "confound_adjusted_kw.csv", index=False)
+    print("\nKruskal-Wallis p after removing the linear effect of each covariate (columns):")
+    print(adj.pivot(index="feature", columns="adjusted_for", values="p_kw_adjusted")
+          .loc[FEATURES, covs + ["all"]].round(4).to_string())
+
+    res = confound_models_table(d, covs, models)
     res.to_csv(outdir / "confound_models.csv", index=False)
     print("\nDoes adding covariates change performance?")
     print(res.round(3).to_string(index=False))
+
+    sev = severity_within_group(st, meta)
+    if sev is not None:
+        sev.to_csv(outdir / "severity_within_group.csv", index=False)
+        print("\nDisease duration/severity vs features within each disease group (q_bh < 0.1 shown):")
+        print(sev[sev.q_bh < 0.1].round(4).to_string(index=False) or "none")

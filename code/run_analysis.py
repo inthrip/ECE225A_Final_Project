@@ -114,7 +114,7 @@ def main():
 
     # ---- Part 6
     if meta is not None:
-        confound_analysis(st, meta, models, y, out)
+        confound_analysis(st, meta, models, y, out, a.perms)
     else:
         print("\n(No --meta file given: age / walking-speed confound check skipped.)")
     print(f"\nAll tables and figures written to {out.resolve()}")

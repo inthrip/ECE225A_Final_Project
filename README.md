@@ -39,7 +39,8 @@ Random seeds are fixed, so rerunning gives the same numbers. See `OUTPUTS_README
 
 - **Group differences.** Stride mean, SD, CV and lag-1 autocorrelation differ across groups (Kruskal-Wallis, BH-corrected). Skew, kurtosis, drift and the variance ratio do not.
 - **Classification** (leave-one-subject-out): majority baseline 30%, single-feature rule 54%, logistic regression 57%, random forest 59%. An MLP also reaches about 59%, which suggests the features rather than the model are the bottleneck.
-- **Confounding.** Age and gait speed both differ by group, and gait speed correlates strongly with stride mean and variability. The main group differences survive adjustment for both. Logistic regression on age and gait speed alone reaches 46%, and adding them to the stride features raises accuracy from 59% to 69% (61 subjects with complete metadata).
+- **Confounding.** Age, gait speed and gender all differ by group (controls are mostly young women; Parkinson's and ALS are mostly older men), and gait speed tracks stride mean and variability. Stride SD, CV and lag-1 still differ by group after adjusting for every covariate, but stride mean does not survive adjustment for all of them together. The covariates alone predict group at 65% accuracy, above the stride features' 58% on the same 60 subjects, and combining them reaches 78%.
+- **Severity.** Within Huntington's, lower functional capacity (more impairment) goes with higher stride SD and CV and lower lag-1 correlation, which suggests these features track the disease itself.
 
 ## Authors
 

@@ -148,33 +148,57 @@ Rows are the 8 features, columns are the 4 classes (`ALS`, `Control`, `Huntingto
 
 ## Confounding outputs (written when metadata is available, i.e. `data/subject_info.csv` exists or `--meta` is given)
 
+**Covariates checked:** `age`, `height_m`, `weight_kg`, `gait_speed` and `male` (gender coded 1 = male, 0 = female). `duration_severity` is not treated as a confounder; see `severity_within_group.csv`.
+
+**Missing values are excluded, not imputed.** Each test uses the subjects that have every covariate it needs, and its `n` column says how many that is. Gait speed is missing for als4 and als5 and weight for als13. Imputing a pooled mean or median would pull those ALS subjects toward the other groups, because the covariates differ by group. Imputing a group-specific value would use the very label being tested.
+
 ### `confound_associations.csv`
 | Column | Meaning |
 |---|---|
-| `covariate` | `age` or `gait_speed` |
-| `test` | Either `KW across groups` (does the covariate differ between groups?) or `Spearman with <feature>` |
-| `stat` | Kruskal-Wallis H or Spearman rho |
+| `covariate` | Covariate tested |
+| `test` | `KW across groups` (numeric covariate), `chi-square across groups (permutation p)` (gender), `Spearman with <feature>` (numeric) or `Mann-Whitney (rank-biserial r) with <feature>` (gender) |
+| `stat` | H, chi-square, Spearman rho, or rank-biserial r (positive = feature higher in males) |
 | `p` | Uncorrected p-value |
+| `n` | Subjects used |
+| `q_bh` | Benjamini-Hochberg corrected p, computed separately for the "across groups" rows and the covariate-vs-feature rows (use this one) |
+
+A covariate is a plausible confounder only if it differs across groups and is also associated with a feature.
 
 ### `confound_adjusted_kw.csv`
+One row per feature x adjustment (each covariate alone, then `all` together).
+
 | Column | Meaning |
 |---|---|
 | `feature` | Feature tested |
-| `p_kw_raw` | Kruskal-Wallis p-value on the original feature |
-| `p_kw_adjusted` | Kruskal-Wallis p-value after regressing out the covariates linearly |
+| `adjusted_for` | Covariate whose linear effect was removed, or `all` |
+| `n` | Subjects used (complete on the adjustment covariates) |
+| `p_kw_raw` | Kruskal-Wallis p on the original feature, same subjects |
+| `p_kw_adjusted` | Kruskal-Wallis p after regressing out the covariate(s) linearly |
 
-If a feature's group difference disappears after adjustment, it may be explained by age or walking speed instead of disease.
+If a feature's group difference disappears after adjustment, it may be explained by that covariate rather than disease. Because the covariates are themselves associated with group, adjusting also removes some genuine group difference, so the `all` column is a conservative (worst-case) view.
 
 ### `confound_models.csv`
-Logistic regression, leave-one-person-out, on subjects with complete metadata.
+Logistic regression, leave-one-person-out. Every row uses the same subjects (those complete on all covariates, n = 60) so the rows are directly comparable.
 
 | Column | Meaning |
 |---|---|
-| `inputs (logistic reg.)` | `Covariates only`, `Stride features`, or `Stride features + covariates` |
+| `inputs (logistic reg.)` | `<covariate> only`, `All covariates only`, `Stride features`, `Stride features + <covariate>`, `Stride features + all covariates` |
 | `n` | Subjects used |
 | `accuracy`, `balanced_acc` | Performance of that input set |
 
-If covariates alone predict group well, or adding them changes performance a lot, confounding is a concern.
+If covariates alone predict group well, the groups differ demographically, and part of any stride-feature result may reflect that.
+
+### `severity_within_group.csv`
+Disease duration/severity against each feature, within each disease group only. The PhysioNet column measures something different in each disease and is 0 for all controls, so it cannot be compared across groups.
+
+| Column | Meaning |
+|---|---|
+| `group`, `severity_scale` | Disease group and what the number means there (Hoehn & Yahr stage, total functional capacity, months since diagnosis) |
+| `feature`, `n` | Feature and subjects used |
+| `spearman_r`, `p` | Spearman correlation and uncorrected p |
+| `q_bh` | BH corrected across all 24 rows (use this one) |
+
+For Huntington's, a lower functional capacity means more impairment, so a negative `spearman_r` means the feature rises as the disease worsens.
 
 ---
 
@@ -190,4 +214,4 @@ If covariates alone predict group well, or adding them changes performance a lot
 
 - Roughly 60 subjects means low power and wide confidence intervals, especially for per-class results.
 - The artifact thresholds are our own choice. Check `pct_flagged` for group imbalance, because the rule may remove real irregular strides more often in highly variable groups.
-- Confound analysis uses the age and gait speed recorded in the PhysioNet subject description. Gait speed is missing for als4 and als5, so the confound tables use 61 of 63 subjects. Gait speed may itself be affected by the disease, so adjusting for it can remove real disease signal as well as confounding.
+- Confound analysis uses the metadata recorded in the PhysioNet subject description. Gait speed is likely affected by the disease itself, so adjusting for it can remove real disease signal as well as confounding.
