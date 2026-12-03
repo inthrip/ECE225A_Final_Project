@@ -9,10 +9,13 @@ Run this file; it calls the other modules in order:
   models.py       Parts 5, 6  classification, confounding
   plotting.py     figures
 
-Usage
-  python run_analysis.py --data cleaned_gait.csv
-  python run_analysis.py --data cleaned_gait.csv --meta subject_info.csv
-  python run_analysis.py --demo            # synthetic data, to test the code
+Usage (from any folder; paths default to the repo's data/ and results/)
+  python code/run_analysis.py                          # data/cleaned_data.csv + data/subject_info.csv -> results/
+  python code/run_analysis.py --no-meta                # skip the age / gait-speed confound check
+  python code/run_analysis.py --data PATH --meta PATH --out DIR
+  python code/run_analysis.py --demo                   # synthetic data, to test the code
+
+data/subject_info.csv is built by code/make_meta.py.
 
 Input columns required: time, left_stride, right_stride, subject
 Metadata CSV (optional): subject, age, gait_speed (m/s)
@@ -33,12 +36,19 @@ from stat_tests import assumption_failures, group_comparisons
 
 warnings.filterwarnings("ignore")
 
+REPO = Path(__file__).resolve().parent.parent
+DEFAULT_DATA = REPO / "data" / "cleaned_data.csv"
+DEFAULT_META = REPO / "data" / "subject_info.csv"
+DEFAULT_OUT = REPO / "results"
+
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", help="cleaned gait file (tsv/csv)")
-    ap.add_argument("--meta", help="optional CSV: subject, age, gait_speed")
-    ap.add_argument("--out", default="results")
+    ap.add_argument("--data", default=DEFAULT_DATA, help="cleaned gait file (tsv/csv)")
+    ap.add_argument("--meta", default=None,
+                    help="CSV with subject, age, gait_speed (default: data/subject_info.csv if it exists)")
+    ap.add_argument("--no-meta", action="store_true", help="skip the confound analysis")
+    ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--perms", type=int, default=10000)
     ap.add_argument("--demo", action="store_true")
     a = ap.parse_args()
@@ -50,7 +60,12 @@ def main():
         df["group"] = df["subject"].map(subject_group)
     else:
         df = load_data(a.data)
-        meta = pd.read_csv(a.meta) if a.meta else None
+        meta_path = a.meta or (DEFAULT_META if DEFAULT_META.exists() else None)
+        if a.no_meta:
+            meta_path = None
+        elif a.meta is None and meta_path is None:
+            print("(data/subject_info.csv not found; run code/make_meta.py to enable the confound check)")
+        meta = pd.read_csv(meta_path) if meta_path else None
     df = flag_artifacts(df)
     rep = artifact_report(df)
     print("=== Artifact flagging ===\n", rep.round(2).to_string(index=False))

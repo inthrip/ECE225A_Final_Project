@@ -1,0 +1,4 @@
+inputs (logistic reg.),n,accuracy,balanced_acc
+Covariates only,61,0.45901639344262296,0.42817982456140347
+Stride features,61,0.5901639344262295,0.5998554625199363
+Stride features + covariates,61,0.6885245901639344,0.6832685406698564

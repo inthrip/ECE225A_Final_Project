@@ -74,6 +74,8 @@ def evaluate(models, X, y):
 
 
 def confound_analysis(st, meta, models, y, outdir):
+    # merge only the covariates, so metadata columns such as 'group' don't collide with st
+    meta = meta[["subject"] + [c for c in ("age", "gait_speed") if c in meta]]
     st = st.merge(meta, on="subject", how="left")
     covs = [c for c in ("age", "gait_speed") if c in st and st[c].notna().sum() > 10]
     if not covs:

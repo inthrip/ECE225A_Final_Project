@@ -8,21 +8,25 @@ This document describes every file written by `run_analysis.py` into the results
 
 ## How to reproduce
 
+Run from the repository root (the script also works from any other folder; default paths are resolved relative to the repo):
+
 ```
-python run_analysis.py --data cleaned_data.csv                      # core outputs
-python run_analysis.py --data cleaned_data.csv --meta subject_info.csv   # + confounding outputs
-python run_analysis.py --demo                                       # synthetic data, to test the setup
+python code/make_meta.py          # builds data/subject_info.csv (age, gait speed, ...) from PhysioNet's subject-description.txt
+python code/run_analysis.py       # reads data/cleaned_data.csv (+ data/subject_info.csv if present), writes results/
 ```
 
+- `data/cleaned_data.csv` is produced by `data_cleaning.ipynb` (run it from the repo root).
+- Defaults: `--data data/cleaned_data.csv`, `--meta data/subject_info.csv` (used automatically when the file exists), `--out results`.
+- `--no-meta` skips the confound analysis; `--demo` runs on synthetic data to test the setup.
 - Required input columns: `time`, `left_stride`, `right_stride`, `subject`.
-- Optional metadata CSV columns: `subject`, `age`, `gait_speed` (m/s).
+- Metadata CSV columns used: `subject`, `age`, `gait_speed` (m/s). Other columns are ignored.
 - Random seeds are fixed, so permutation p-values and bootstrap CIs are reproducible for a given input file.
 - Requires: numpy, pandas, scipy, scikit-learn, matplotlib.
-- Other options: `--out DIR` (output folder), `--perms N` (number of permutations, default 10000).
+- Other options: `--perms N` (number of permutations, default 10000).
 
 ## Code layout
 
-Run only `run_analysis.py`; it imports the other modules. All files must sit in the same folder.
+Run `run_analysis.py`; it imports the other modules, which must sit in the same folder (`code/`). `make_meta.py` is a separate helper that builds the metadata file.
 
 | File | Responsibility | Report section it supports |
 |---|---|---|
@@ -32,6 +36,7 @@ Run only `run_analysis.py`; it imports the other modules. All files must sit in 
 | `stat_tests.py` | Holm/BH correction, permutation tests, Kruskal-Wallis, per-group assumption tests | Group comparisons |
 | `models.py` | Baseline, single-feature, logistic regression and random forest models; leave-one-person-out evaluation; confounding analysis | Classification; confounding |
 | `plotting.py` | All figures | Figures |
+| `make_meta.py` | Builds `data/subject_info.csv` from PhysioNet's `subject-description.txt` (`MISSING` becomes blank; subjects removed in cleaning are dropped) | Confounding |
 | `run_analysis.py` | Command-line entry point that runs the steps in order and writes the outputs | n/a |
 
 Split of work: one partner owns `data.py`, `diagnostics.py` and `stat_tests.py`; the other owns `models.py`. Each reviews the other's files.
@@ -141,7 +146,7 @@ Rows are the 8 features, columns are the 4 classes (`ALS`, `Control`, `Huntingto
 
 ---
 
-## Confounding outputs (only written when `--meta` is supplied)
+## Confounding outputs (written when metadata is available, i.e. `data/subject_info.csv` exists or `--meta` is given)
 
 ### `confound_associations.csv`
 | Column | Meaning |
@@ -185,4 +190,4 @@ If covariates alone predict group well, or adding them changes performance a lot
 
 - Roughly 60 subjects means low power and wide confidence intervals, especially for per-class results.
 - The artifact thresholds are our own choice. Check `pct_flagged` for group imbalance, because the rule may remove real irregular strides more often in highly variable groups.
-- Confound analysis is only as good as the metadata supplied. Without `--meta` it is skipped entirely.
+- Confound analysis uses the age and gait speed recorded in the PhysioNet subject description. Gait speed is missing for als4 and als5, so the confound tables use 61 of 63 subjects. Gait speed may itself be affected by the disease, so adjusting for it can remove real disease signal as well as confounding.
