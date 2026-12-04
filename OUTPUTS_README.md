@@ -19,7 +19,7 @@ python code/run_analysis.py       # reads data/cleaned_data.csv (+ data/subject_
 - Defaults: `--data data/cleaned_data.csv`, `--meta data/subject_info.csv` (used automatically when the file exists), `--out results`.
 - `--no-meta` skips the confound analysis; `--demo` runs on synthetic data to test the setup.
 - Required input columns: `time`, `left_stride`, `right_stride`, `subject`.
-- Metadata CSV columns used: `subject`, `age`, `gait_speed` (m/s). Other columns are ignored.
+- Metadata CSV columns used: `subject`, `age`, `height_m`, `weight_kg`, `gait_speed` (m/s) and `gender` (`m`/`f`) as covariates, plus `duration_severity` for the within-group severity check. Other columns are ignored.
 - Random seeds are fixed, so permutation p-values and bootstrap CIs are reproducible for a given input file.
 - Requires: numpy, pandas, scipy, scikit-learn, matplotlib.
 - Other options: `--perms N` (number of permutations, default 10000).
