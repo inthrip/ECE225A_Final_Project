@@ -8,21 +8,25 @@ This document describes every file written by `run_analysis.py` into the results
 
 ## How to reproduce
 
+Run from the repository root (the script also works from any other folder; default paths are resolved relative to the repo):
+
 ```
-python run_analysis.py --data cleaned_data.csv                      # core outputs
-python run_analysis.py --data cleaned_data.csv --meta subject_info.csv   # + confounding outputs
-python run_analysis.py --demo                                       # synthetic data, to test the setup
+python code/make_meta.py          # builds data/subject_info.csv (age, gait speed, ...) from PhysioNet's subject-description.txt
+python code/run_analysis.py       # reads data/cleaned_data.csv (+ data/subject_info.csv if present), writes results/
 ```
 
+- `data/cleaned_data.csv` is produced by `data_cleaning.ipynb` (run it from the repo root).
+- Defaults: `--data data/cleaned_data.csv`, `--meta data/subject_info.csv` (used automatically when the file exists), `--out results`.
+- `--no-meta` skips the confound analysis; `--demo` runs on synthetic data to test the setup.
 - Required input columns: `time`, `left_stride`, `right_stride`, `subject`.
-- Optional metadata CSV columns: `subject`, `age`, `gait_speed` (m/s).
+- Metadata CSV columns used: `subject`, `age`, `height_m`, `weight_kg`, `gait_speed` (m/s) and `gender` (`m`/`f`) as covariates, plus `duration_severity` for the within-group severity check. Other columns are ignored.
 - Random seeds are fixed, so permutation p-values and bootstrap CIs are reproducible for a given input file.
 - Requires: numpy, pandas, scipy, scikit-learn, matplotlib.
-- Other options: `--out DIR` (output folder), `--perms N` (number of permutations, default 10000).
+- Other options: `--perms N` (number of permutations, default 10000).
 
 ## Code layout
 
-Run only `run_analysis.py`; it imports the other modules. All files must sit in the same folder.
+Run `run_analysis.py`; it imports the other modules, which must sit in the same folder (`code/`). `make_meta.py` is a separate helper that builds the metadata file.
 
 | File | Responsibility | Report section it supports |
 |---|---|---|
@@ -32,6 +36,8 @@ Run only `run_analysis.py`; it imports the other modules. All files must sit in 
 | `stat_tests.py` | Holm/BH correction, permutation tests, Kruskal-Wallis, per-group assumption tests | Group comparisons |
 | `models.py` | Baseline, single-feature, logistic regression and random forest models; leave-one-person-out evaluation; confounding analysis | Classification; confounding |
 | `plotting.py` | All figures | Figures |
+| `make_meta.py` | Builds `data/subject_info.csv` from PhysioNet's `subject-description.txt` (`MISSING` becomes blank; subjects removed in cleaning are dropped) | Confounding |
+| `check_features.py` | Runs the confounding checks on any extra per-subject feature table | Confounding |
 | `run_analysis.py` | Command-line entry point that runs the steps in order and writes the outputs | n/a |
 
 Split of work: one partner owns `data.py`, `diagnostics.py` and `stat_tests.py`; the other owns `models.py`. Each reviews the other's files.
@@ -141,35 +147,100 @@ Rows are the 8 features, columns are the 4 classes (`ALS`, `Control`, `Huntingto
 
 ---
 
-## Confounding outputs (only written when `--meta` is supplied)
+## Confounding outputs (written when metadata is available, i.e. `data/subject_info.csv` exists or `--meta` is given)
+
+**Covariates checked:** `age`, `height_m`, `weight_kg`, `gait_speed` and `male` (gender coded 1 = male, 0 = female). `duration_severity` is not treated as a confounder; see `severity_within_group.csv`.
+
+**Missing values are excluded, not imputed.** Each test uses the subjects that have every covariate it needs, and its `n` column says how many that is. Gait speed is missing for als4 and als5 and weight for als13. Imputing a pooled mean or median would pull those ALS subjects toward the other groups, because the covariates differ by group. Imputing a group-specific value would use the very label being tested.
 
 ### `confound_associations.csv`
 | Column | Meaning |
 |---|---|
-| `covariate` | `age` or `gait_speed` |
-| `test` | Either `KW across groups` (does the covariate differ between groups?) or `Spearman with <feature>` |
-| `stat` | Kruskal-Wallis H or Spearman rho |
+| `covariate` | Covariate tested |
+| `test` | `KW across groups` (numeric covariate), `chi-square across groups (permutation p)` (gender), `Spearman with <feature>` (numeric) or `Mann-Whitney (rank-biserial r) with <feature>` (gender) |
+| `stat` | H, chi-square, Spearman rho, or rank-biserial r (positive = feature higher in males) |
 | `p` | Uncorrected p-value |
+| `n` | Subjects used |
+| `q_bh` | Benjamini-Hochberg corrected p, computed separately for the "across groups" rows and the covariate-vs-feature rows (use this one) |
+
+A covariate is a plausible confounder only if it differs across groups and is also associated with a feature.
 
 ### `confound_adjusted_kw.csv`
+One row per feature x adjustment: each covariate alone, `all` together, and `all_except_gait_speed` (gait speed is likely slowed by the disease itself, so this is the less conservative adjustment).
+
 | Column | Meaning |
 |---|---|
 | `feature` | Feature tested |
-| `p_kw_raw` | Kruskal-Wallis p-value on the original feature |
-| `p_kw_adjusted` | Kruskal-Wallis p-value after regressing out the covariates linearly |
+| `adjusted_for` | Covariate whose linear effect was removed, `all`, or `all_except_gait_speed` |
+| `n` | Subjects used (complete on the adjustment covariates) |
+| `p_kw_raw` | Kruskal-Wallis p on the original feature, same subjects |
+| `p_kw_adjusted` | Kruskal-Wallis p after regressing out the covariate(s) linearly |
 
-If a feature's group difference disappears after adjustment, it may be explained by age or walking speed instead of disease.
+If a feature's group difference disappears after adjustment, it may be explained by that covariate rather than disease. Because the covariates are themselves associated with group, adjusting also removes some genuine group difference, so the `all` column is a conservative (worst-case) view.
 
 ### `confound_models.csv`
-Logistic regression, leave-one-person-out, on subjects with complete metadata.
+Logistic regression, leave-one-person-out. Every row uses the same subjects (those complete on all covariates, n = 60) so the rows are directly comparable.
 
 | Column | Meaning |
 |---|---|
-| `inputs (logistic reg.)` | `Covariates only`, `Stride features`, or `Stride features + covariates` |
+| `inputs (logistic reg.)` | `<covariate> only`, `All covariates only`, `Stride features`, `Stride features + <covariate>`, `Stride features + all covariates` |
 | `n` | Subjects used |
 | `accuracy`, `balanced_acc` | Performance of that input set |
 
-If covariates alone predict group well, or adding them changes performance a lot, confounding is a concern.
+If covariates alone predict group well, the groups differ demographically, and part of any stride-feature result may reflect that.
+
+### `confound_residualized_models.csv`
+Leave-one-person-out accuracy when the covariates' linear effect is removed from the 8 stride features before classifying. The regression is fit on the training subjects in each fold only. Every row uses the same subjects (complete on all covariates, n = 60).
+
+| Column | Meaning |
+|---|---|
+| `adjusted_for` | `none` (raw features), a single covariate, `all`, or `all_except_gait_speed` |
+| `model` | `Logistic regression` or `Random forest` |
+| `n` | Subjects used |
+| `accuracy`, `balanced_acc` | Performance on the adjusted features |
+
+This differs from `confound_models.csv`, which adds covariates as extra inputs rather than removing their effect.
+
+### `severity_within_group.csv`
+Disease duration/severity against each feature, within each disease group only. The PhysioNet column measures something different in each disease and is 0 for all controls, so it cannot be compared across groups.
+
+| Column | Meaning |
+|---|---|
+| `group`, `severity_scale` | Disease group and what the number means there (Hoehn & Yahr stage, total functional capacity, months since diagnosis) |
+| `feature`, `n` | Feature and subjects used |
+| `spearman_r`, `p` | Spearman correlation and uncorrected p |
+| `q_bh` | BH corrected across all 24 rows (use this one) |
+
+For Huntington's, a lower functional capacity means more impairment, so a negative `spearman_r` means the feature rises as the disease worsens.
+
+---
+
+## Checking additional features: `code/check_features.py`
+
+Runs the same confounding checks on any per-subject feature table, e.g. new features a team member computed:
+
+```
+python code/check_features.py partner_features.csv                      # all numeric columns
+python code/check_features.py partner_features.csv --features a b c     # chosen columns
+python code/check_features.py partner_features.csv --include-original   # also re-test the original 8, side by side
+python code/check_features.py partner_features.csv --models             # + classifiers on raw vs adjusted features (a few minutes)
+```
+
+Input: a CSV with a `subject` column (`als1`, `control3`, ...) and **one row per subject**; average left/right foot values first. Outputs go to `results/feature_check/` (or `--out`):
+
+| File | Contents |
+|---|---|
+| `feature_summary.csv` | One row per feature: `p_raw`/`q_raw` (Kruskal-Wallis, all subjects), `p_adjusted_all`/`q_adjusted_all` (after regressing out every covariate), `q_all_except_gait_speed` and `verdict_all_except_gait_speed`, the single covariate that weakens it most (`worst_single_covariate`, `q_worst_single`), `verdict` (for `all`), and `extreme_subjects` |
+| `feature_adjusted_kw.csv` | Same format as `confound_adjusted_kw.csv`, plus `q_bh_adjusted` (BH across features within each adjustment) |
+| `feature_covariate_assoc.csv` | Same format as `confound_associations.csv` |
+| `feature_residualized_models.csv` | With `--models`: same format as `confound_residualized_models.csv`, for the features tested |
+
+**Verdict:** `holds up` means q < 0.05 both before and after adjusting for all covariates; `does not hold up` means q < 0.05 before but not after; `no group difference to begin with` means q >= 0.05 before adjustment.
+
+Notes:
+- BH correction is across all features tested in one run, so adding features (e.g. `--include-original`) changes q values and can flip borderline verdicts (lag-1 is borderline).
+- `extreme_subjects` lists subjects more than 5 robust SDs from a feature's median. A few such points can dominate the linear adjustment; check them for unremoved artifacts, or log-transform skewed features, before trusting that row.
+- As above, adjusting for gait speed may remove genuine disease effect, so the `all` adjustment is a worst case.
 
 ---
 
@@ -185,4 +256,4 @@ If covariates alone predict group well, or adding them changes performance a lot
 
 - Roughly 60 subjects means low power and wide confidence intervals, especially for per-class results.
 - The artifact thresholds are our own choice. Check `pct_flagged` for group imbalance, because the rule may remove real irregular strides more often in highly variable groups.
-- Confound analysis is only as good as the metadata supplied. Without `--meta` it is skipped entirely.
+- Confound analysis uses the metadata recorded in the PhysioNet subject description. Gait speed is likely affected by the disease itself, so adjusting for it can remove real disease signal as well as confounding.
