@@ -1,0 +1,8 @@
+[
+  "stride_mean",
+  "stance_cv",
+  "stride_sampen",
+  "stride_lr_corr",
+  "stance_iqr",
+  "swing_stance_ratio"
+]

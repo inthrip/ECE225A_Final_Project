@@ -7,8 +7,8 @@ from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import balanced_accuracy_score, f1_score, precision_recall_fscore_support
-from sklearn.model_selection import LeaveOneOut, cross_val_predict, permutation_test_score
+from sklearn.metrics import balanced_accuracy_score, f1_score
+from sklearn.model_selection import LeaveOneOut, cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
@@ -74,36 +74,6 @@ def evaluate(models, X, y):
             row[label + "_95CI"] = f"[{lo:.2f}, {hi:.2f}]"
         rows.append(row)
     return pd.DataFrame(rows), preds
-
-
-def per_class_metrics(y, preds):
-    """Precision, recall and F1 for each class, from the leave-one-person-out predictions."""
-    rows = []
-    for name, p in preds.items():
-        prec, rec, f1, n = precision_recall_fscore_support(y, p, labels=GROUP_ORDER, zero_division=0)
-        for g, a, b, c, k in zip(GROUP_ORDER, prec, rec, f1, n):
-            rows.append({"model": name, "class": g, "n": int(k),
-                         "precision": a, "recall": b, "F1": c})
-    return pd.DataFrame(rows)
-
-
-# Too slow for the random forest (about 10 s per leave-one-out run, so hours for 1000 permutations).
-PERMUTATION_TEST_MODELS = ["Single-feature rule", "Logistic regression"]
-
-
-def accuracy_permutation_test(models, X, y, n_perm=1000, seed=2250):
-    """Is leave-one-person-out accuracy better than chance?  The group labels are shuffled
-    n_perm times and the whole leave-one-out evaluation is redone each time; p is the share of
-    shuffles scoring at least the observed accuracy.  Uses its own seeded generator so the
-    shared RNG (and therefore every other reported number) is unaffected."""
-    rows = []
-    for name in PERMUTATION_TEST_MODELS:
-        acc, null, p = permutation_test_score(models[name], X, y, cv=LeaveOneOut(),
-                                              n_permutations=n_perm, scoring="accuracy",
-                                              random_state=seed, n_jobs=-1)
-        rows.append({"model": name, "accuracy": acc, "null_mean": null.mean(),
-                     "null_95th_pct": np.percentile(null, 95), "n_perm": n_perm, "p_perm": p})
-    return pd.DataFrame(rows)
 
 
 # ---------------------------------------------------------------- Part 6: confounding
@@ -207,12 +177,7 @@ def adjusted_kw(d, covs, features=FEATURES):
             p1 = stats.kruskal(*[resid[(s2.group == g).values] for g in GROUP_ORDER]).pvalue
             rows.append({"feature": f, "adjusted_for": label,
                          "n": len(s2), "p_kw_raw": p0, "p_kw_adjusted": p1})
-    out = pd.DataFrame(rows)
-    # BH across the features within each adjustment set (same convention as kruskal_wallis.csv
-    # and check_features.py)
-    out["q_bh_adjusted"] = out.groupby("adjusted_for")["p_kw_adjusted"].transform(
-        lambda p: multipletests(p, method="fdr_bh")[1])
-    return out
+    return pd.DataFrame(rows)
 
 
 def confound_models_table(d, covs, models):

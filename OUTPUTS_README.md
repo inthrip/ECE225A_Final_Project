@@ -22,9 +22,7 @@ python code/run_analysis.py       # reads data/cleaned_data.csv (+ data/subject_
 - Metadata CSV columns used: `subject`, `age`, `height_m`, `weight_kg`, `gait_speed` (m/s) and `gender` (`m`/`f`) as covariates, plus `duration_severity` for the within-group severity check. Other columns are ignored.
 - Random seeds are fixed, so permutation p-values and bootstrap CIs are reproducible for a given input file.
 - Requires: numpy, pandas, scipy, scikit-learn, matplotlib.
-- Other options: `--perms N` (permutations for the group-comparison and chi-square tests, default 10000), `--acc-perms N` (label permutations for the accuracy-vs-chance test, default 1000; 0 skips it) and `--artifact-k K` (artifact cutoff in robust SDs, default 5).
-- Run time: about 3–4 minutes with the defaults, mostly the 10,000-permutation tests. For a quick check use `--perms 1000 --acc-perms 200`.
-- **Artifact sensitivity check:** `python code/run_analysis.py --artifact-k 3.5 --out results_k3.5` reruns everything with a stricter artifact cutoff into a separate folder, so the conclusions can be compared with the default run.
+- Other options: `--perms N` (number of permutations, default 10000).
 
 ## Code layout
 
@@ -36,7 +34,7 @@ Run `run_analysis.py`; it imports the other modules, which must sit in the same 
 | `data.py` | Loading, group assignment, artifact flagging, artifact report, synthetic demo data | Data cleaning |
 | `diagnostics.py` | Per-subject statistics (lag-1, skew, kurtosis, drift, variance ratio) and variance-of-sums quantities | Assumption diagnostics; V(X+Y) demonstration |
 | `stat_tests.py` | Holm/BH correction, permutation tests, Kruskal-Wallis, per-group assumption tests | Group comparisons |
-| `models.py` | Baseline, single-feature, logistic regression and random forest models; leave-one-person-out evaluation; per-class metrics; accuracy permutation test; confounding analysis | Classification; confounding |
+| `models.py` | Baseline, single-feature, logistic regression and random forest models; leave-one-person-out evaluation; confounding analysis | Classification; confounding |
 | `plotting.py` | All figures | Figures |
 | `make_meta.py` | Builds `data/subject_info.csv` from PhysioNet's `subject-description.txt` (`MISSING` becomes blank; subjects removed in cleaning are dropped) | Confounding |
 | `check_features.py` | Runs the confounding checks on any extra per-subject feature table | Confounding |
@@ -138,36 +136,11 @@ One row per model, evaluated with leave-one-person-out cross-validation (one row
 | `balanced_acc`, `balanced_acc_95CI` | Mean per-class recall, with CI |
 | `macro_F1`, `macro_F1_95CI` | Unweighted mean F1 across the 4 classes, with CI |
 
-- **Majority baseline:** always predicts the largest group (Huntington's, 19 of 63 subjects = 30%). A model shows signal only if it clearly beats this; `accuracy_permutation_test.csv` tests that directly.
+- **Majority baseline:** always predicts the largest group (Huntington's, about 31% of subjects). A model shows signal only if its CI is clearly above this.
 - **Single-feature rule:** a depth-2 decision tree on one feature. The feature is chosen inside each training fold, so there is no leakage.
 - **Logistic regression:** multinomial, standardized features.
 - **Random forest:** 500 trees, the more flexible comparison model.
 - CIs come from resampling subjects' predictions 2,000 times. With roughly 60 subjects they will be wide.
-- **Sample size:** these models use all 63 subjects. The confound tables below use the 60 subjects with complete metadata, so the same stride-feature model scores slightly differently there (e.g. logistic regression 57% here, 58% in `confound_models.csv`). Compare accuracies only within one table.
-
-### `per_class_metrics.csv`: performance for each group
-One row per model x group, from the same leave-one-person-out predictions as `model_comparison.csv`.
-
-| Column | Meaning |
-|---|---|
-| `model`, `class` | Model and true group |
-| `n` | Subjects in that group |
-| `precision` | Of subjects predicted as this group, the fraction that truly are |
-| `recall` | Of subjects truly in this group, the fraction predicted correctly |
-| `F1` | Harmonic mean of precision and recall |
-
-The overall accuracy hides large differences between groups, so report these alongside it. Each group has only 13–19 subjects, so per-class numbers are noisy.
-
-### `accuracy_permutation_test.csv`: is accuracy better than chance?
-For the single-feature rule and logistic regression, the group labels are shuffled 1,000 times (`--acc-perms`) and the full leave-one-person-out evaluation is redone on each shuffle. This gives a p-value for "accuracy is no better than chance" that does not rely on the bootstrap CIs. The random forest is left out because one leave-one-out run takes about 10 seconds, so 1,000 shuffles would take hours. The test uses its own random seed, so it does not change any other reported number.
-
-| Column | Meaning |
-|---|---|
-| `model` | Model tested |
-| `accuracy` | Observed leave-one-person-out accuracy |
-| `null_mean`, `null_95th_pct` | Mean and 95th percentile of accuracy over the shuffled-label runs (what chance looks like) |
-| `n_perm` | Number of shuffles |
-| `p_perm` | Share of shuffles scoring at least the observed accuracy, (count + 1) / (n_perm + 1) |
 
 ### `logreg_coefficients.csv`: logistic regression weights
 Rows are the 8 features, columns are the 4 classes (`ALS`, `Control`, `Huntington`, `Parkinson`). The first (unnamed) column holds the feature names. The model is fit on all subjects with standardized features, so magnitudes are comparable across features. A larger positive value pushes predictions toward that class, and a larger negative value pushes them away. These are descriptive, not significance tests.
@@ -202,11 +175,8 @@ One row per feature x adjustment: each covariate alone, `all` together, and `all
 | `n` | Subjects used (complete on the adjustment covariates) |
 | `p_kw_raw` | Kruskal-Wallis p on the original feature, same subjects |
 | `p_kw_adjusted` | Kruskal-Wallis p after regressing out the covariate(s) linearly |
-| `q_bh_adjusted` | Benjamini-Hochberg corrected `p_kw_adjusted` across the 8 features within each adjustment set (use this one) |
 
 If a feature's group difference disappears after adjustment, it may be explained by that covariate rather than disease. Because the covariates are themselves associated with group, adjusting also removes some genuine group difference, so the `all` column is a conservative (worst-case) view.
-
-This table holds many tests (8 features x 7 adjustment sets), and `q_bh_adjusted` corrects only within each set. Treat results near the 0.05 line as suggestive rather than firm. Stride SD and CV are far below it in every adjustment; lag-1 is close to it.
 
 ### `confound_models.csv`
 Logistic regression, leave-one-person-out. Every row uses the same subjects (those complete on all covariates, n = 60) so the rows are directly comparable.
@@ -285,6 +255,5 @@ Notes:
 ## Caveats to keep in mind
 
 - Roughly 60 subjects means low power and wide confidence intervals, especially for per-class results.
-- The artifact thresholds are our own choice. Check `pct_flagged` for group imbalance, because the rule may remove real irregular strides more often in highly variable groups. Skew and excess kurtosis are positive in every group, including controls; rerun with `--artifact-k 3.5` to check whether leftover outliers drive that.
-- Two sample sizes appear: 63 subjects in the main analyses and 60 (complete metadata) in the confound tables.
+- The artifact thresholds are our own choice. Check `pct_flagged` for group imbalance, because the rule may remove real irregular strides more often in highly variable groups.
 - Confound analysis uses the metadata recorded in the PhysioNet subject description. Gait speed is likely affected by the disease itself, so adjusting for it can remove real disease signal as well as confounding.
