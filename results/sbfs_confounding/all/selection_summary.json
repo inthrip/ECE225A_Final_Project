@@ -1,0 +1,30 @@
+{
+  "adjustment_mode": "all",
+  "covariates": [
+    "age",
+    "gender",
+    "height_m",
+    "weight_kg",
+    "gait_speed"
+  ],
+  "selection_metric": "accuracy",
+  "min_features": 1,
+  "n_subjects": 63,
+  "n_candidate_features": 13,
+  "n_estimators": 50,
+  "random_seed": 42,
+  "workers": 8,
+  "total_candidate_evaluations": 201,
+  "baseline_score": 0.42857142857142855,
+  "best_score": 0.5873015873015873,
+  "best_features": [
+    "stride_sd",
+    "lag1",
+    "ex_kurtosis",
+    "drift_pct_per_min",
+    "log_var_ratio",
+    "stance_sd",
+    "stance_iqr"
+  ],
+  "non_nested_exploratory": true
+}

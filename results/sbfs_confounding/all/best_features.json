@@ -1,0 +1,9 @@
+[
+  "stride_sd",
+  "lag1",
+  "ex_kurtosis",
+  "drift_pct_per_min",
+  "log_var_ratio",
+  "stance_sd",
+  "stance_iqr"
+]

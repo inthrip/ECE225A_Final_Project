@@ -1,0 +1,202 @@
+features,n_features,accuracy
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",13,0.42857142857142855
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.3968253968253968
+"[""stride_mean"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.4126984126984127
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.42857142857142855
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.36507936507936506
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.42857142857142855
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",12,0.4126984126984127
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""periodicity_score"", ""consistency_score""]",12,0.38095238095238093
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",12,0.42857142857142855
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score""]",12,0.42857142857142855
+"[""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.4603174603174603
+"[""stride_mean"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.47619047619047616
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.3968253968253968
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.38095238095238093
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.3968253968253968
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.38095238095238093
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""periodicity_score"", ""consistency_score""]",11,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",11,0.3968253968253968
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score""]",11,0.4126984126984127
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.49206349206349204
+"[""stride_mean"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.47619047619047616
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.5079365079365079
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.49206349206349204
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.47619047619047616
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.49206349206349204
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.4126984126984127
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""periodicity_score"", ""consistency_score""]",10,0.47619047619047616
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",10,0.49206349206349204
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score""]",10,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",11,0.47619047619047616
+"[""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",9,0.42857142857142855
+"[""stride_mean"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",9,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",9,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",9,0.47619047619047616
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",9,0.3968253968253968
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",9,0.3968253968253968
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",9,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""periodicity_score"", ""consistency_score""]",9,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",9,0.5079365079365079
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score""]",9,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",10,0.5555555555555556
+"[""stride_mean"", ""stride_sd"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",10,0.49206349206349204
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",11,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",11,0.47619047619047616
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",9,0.5396825396825397
+"[""stride_mean"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",9,0.47619047619047616
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",9,0.4444444444444444
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",9,0.42857142857142855
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",9,0.47619047619047616
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",9,0.4603174603174603
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",9,0.5238095238095238
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",9,0.49206349206349204
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",9,0.49206349206349204
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",10,0.4603174603174603
+"[""stride_sd"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",10,0.4126984126984127
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""periodicity_score"", ""consistency_score""]",10,0.4603174603174603
+"[""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",8,0.4603174603174603
+"[""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",8,0.49206349206349204
+"[""stride_sd"", ""lag1"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",8,0.38095238095238093
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",8,0.4444444444444444
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",8,0.4444444444444444
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",8,0.42857142857142855
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",8,0.49206349206349204
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",8,0.5238095238095238
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",8,0.5079365079365079
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",9,0.4444444444444444
+"[""stride_sd"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",9,0.4444444444444444
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""periodicity_score"", ""consistency_score""]",9,0.49206349206349204
+"[""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",7,0.49206349206349204
+"[""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",7,0.4444444444444444
+"[""stride_sd"", ""lag1"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",7,0.42857142857142855
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",7,0.4444444444444444
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",7,0.47619047619047616
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",7,0.49206349206349204
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""consistency_score""]",7,0.5079365079365079
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",7,0.5873015873015873
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",8,0.5079365079365079
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",8,0.5396825396825397
+"[""stride_sd"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",8,0.42857142857142855
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""periodicity_score""]",8,0.5396825396825397
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",9,0.49206349206349204
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",9,0.47619047619047616
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",9,0.4603174603174603
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""periodicity_score""]",9,0.4603174603174603
+"[""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",7,0.5714285714285714
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",7,0.47619047619047616
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",7,0.4603174603174603
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",7,0.4444444444444444
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr""]",7,0.4444444444444444
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",7,0.49206349206349204
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd""]",7,0.4444444444444444
+"[""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",6,0.4603174603174603
+"[""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",6,0.47619047619047616
+"[""stride_sd"", ""lag1"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",6,0.42857142857142855
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",6,0.49206349206349204
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_sd"", ""stance_iqr""]",6,0.4603174603174603
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",6,0.5396825396825397
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_sd""]",6,0.5238095238095238
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",7,0.4603174603174603
+"[""stride_sd"", ""lag1"", ""skew"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",7,0.42857142857142855
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",7,0.47619047619047616
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""periodicity_score""]",7,0.47619047619047616
+"[""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",5,0.4444444444444444
+"[""stride_sd"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",5,0.4444444444444444
+"[""stride_sd"", ""lag1"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",5,0.4603174603174603
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",5,0.47619047619047616
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""stance_iqr""]",5,0.47619047619047616
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio""]",5,0.47619047619047616
+"[""stride_mean"", ""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",6,0.4603174603174603
+"[""stride_sd"", ""stride_cv"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",6,0.47619047619047616
+"[""stride_sd"", ""lag1"", ""skew"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",6,0.49206349206349204
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",6,0.4444444444444444
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""periodicity_score""]",6,0.47619047619047616
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",6,0.49206349206349204
+"[""lag1"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",4,0.3968253968253968
+"[""stride_sd"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",4,0.5079365079365079
+"[""stride_sd"", ""lag1"", ""log_var_ratio"", ""stance_iqr""]",4,0.3968253968253968
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""stance_iqr""]",4,0.5079365079365079
+"[""stride_sd"", ""lag1"", ""ex_kurtosis"", ""log_var_ratio""]",4,0.5079365079365079
+"[""stride_mean"", ""stride_sd"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",5,0.4126984126984127
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",5,0.5079365079365079
+"[""stride_sd"", ""skew"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",5,0.4603174603174603
+"[""stride_sd"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",5,0.4444444444444444
+"[""stride_sd"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",5,0.36507936507936506
+"[""stride_sd"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""periodicity_score""]",5,0.4126984126984127
+"[""stride_sd"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",5,0.49206349206349204
+"[""stride_mean"", ""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",6,0.42857142857142855
+"[""stride_sd"", ""stride_cv"", ""skew"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",6,0.4444444444444444
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",6,0.4444444444444444
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",6,0.4603174603174603
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",6,0.4603174603174603
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""periodicity_score""]",6,0.42857142857142855
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",6,0.5079365079365079
+"[""stride_cv"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",4,0.4603174603174603
+"[""stride_sd"", ""stride_cv"", ""log_var_ratio"", ""stance_iqr""]",4,0.49206349206349204
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""stance_iqr""]",4,0.4444444444444444
+"[""stride_sd"", ""stride_cv"", ""ex_kurtosis"", ""log_var_ratio""]",4,0.5079365079365079
+"[""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",3,0.4603174603174603
+"[""stride_sd"", ""log_var_ratio"", ""stance_iqr""]",3,0.4126984126984127
+"[""stride_sd"", ""ex_kurtosis"", ""stance_iqr""]",3,0.36507936507936506
+"[""stride_sd"", ""ex_kurtosis"", ""log_var_ratio""]",3,0.4444444444444444
+"[""stride_mean"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",4,0.4444444444444444
+"[""skew"", ""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr""]",4,0.38095238095238093
+"[""ex_kurtosis"", ""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",4,0.38095238095238093
+"[""ex_kurtosis"", ""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",4,0.4603174603174603
+"[""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",4,0.3333333333333333
+"[""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""periodicity_score""]",4,0.4603174603174603
+"[""ex_kurtosis"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",4,0.49206349206349204
+"[""log_var_ratio"", ""stance_iqr""]",2,0.3968253968253968
+"[""ex_kurtosis"", ""stance_iqr""]",2,0.31746031746031744
+"[""ex_kurtosis"", ""log_var_ratio""]",2,0.3333333333333333
+"[""stride_mean"", ""log_var_ratio"", ""stance_iqr""]",3,0.42857142857142855
+"[""stride_cv"", ""log_var_ratio"", ""stance_iqr""]",3,0.4444444444444444
+"[""lag1"", ""log_var_ratio"", ""stance_iqr""]",3,0.4444444444444444
+"[""skew"", ""log_var_ratio"", ""stance_iqr""]",3,0.38095238095238093
+"[""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr""]",3,0.42857142857142855
+"[""log_var_ratio"", ""stance_sd"", ""stance_iqr""]",3,0.38095238095238093
+"[""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean""]",3,0.3333333333333333
+"[""log_var_ratio"", ""stance_iqr"", ""periodicity_score""]",3,0.3968253968253968
+"[""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",3,0.5555555555555556
+"[""stride_mean"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",4,0.4603174603174603
+"[""stride_sd"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",4,0.49206349206349204
+"[""stride_cv"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",4,0.49206349206349204
+"[""lag1"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",4,0.42857142857142855
+"[""skew"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",4,0.47619047619047616
+"[""drift_pct_per_min"", ""log_var_ratio"", ""stance_iqr"", ""consistency_score""]",4,0.4126984126984127
+"[""log_var_ratio"", ""stance_sd"", ""stance_iqr"", ""consistency_score""]",4,0.4126984126984127
+"[""log_var_ratio"", ""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",4,0.4126984126984127
+"[""log_var_ratio"", ""stance_iqr"", ""periodicity_score"", ""consistency_score""]",4,0.4126984126984127
+"[""stance_iqr"", ""consistency_score""]",2,0.4603174603174603
+"[""log_var_ratio"", ""consistency_score""]",2,0.4126984126984127
+"[""stride_mean"", ""stance_iqr"", ""consistency_score""]",3,0.38095238095238093
+"[""stride_sd"", ""stance_iqr"", ""consistency_score""]",3,0.4603174603174603
+"[""stride_cv"", ""stance_iqr"", ""consistency_score""]",3,0.42857142857142855
+"[""lag1"", ""stance_iqr"", ""consistency_score""]",3,0.3968253968253968
+"[""skew"", ""stance_iqr"", ""consistency_score""]",3,0.36507936507936506
+"[""ex_kurtosis"", ""stance_iqr"", ""consistency_score""]",3,0.4603174603174603
+"[""drift_pct_per_min"", ""stance_iqr"", ""consistency_score""]",3,0.42857142857142855
+"[""stance_sd"", ""stance_iqr"", ""consistency_score""]",3,0.4603174603174603
+"[""stance_iqr"", ""swing_pct_stepwise_asym_mean"", ""consistency_score""]",3,0.47619047619047616
+"[""stance_iqr"", ""periodicity_score"", ""consistency_score""]",3,0.38095238095238093
+"[""consistency_score""]",1,0.3492063492063492
+"[""stance_iqr""]",1,0.31746031746031744
+"[""stride_mean"", ""consistency_score""]",2,0.42857142857142855
+"[""stride_sd"", ""consistency_score""]",2,0.3492063492063492
+"[""stride_cv"", ""consistency_score""]",2,0.3968253968253968
+"[""lag1"", ""consistency_score""]",2,0.3333333333333333
+"[""skew"", ""consistency_score""]",2,0.38095238095238093
+"[""ex_kurtosis"", ""consistency_score""]",2,0.4603174603174603
+"[""drift_pct_per_min"", ""consistency_score""]",2,0.4126984126984127
+"[""stance_sd"", ""consistency_score""]",2,0.4126984126984127
+"[""swing_pct_stepwise_asym_mean"", ""consistency_score""]",2,0.3333333333333333
+"[""periodicity_score"", ""consistency_score""]",2,0.3333333333333333
