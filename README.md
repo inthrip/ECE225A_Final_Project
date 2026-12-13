@@ -15,7 +15,7 @@
 | `results_csv/` | Generated feature tables, statistical test results, and classification metrics |
 | `results_figs/` | Generated figures and report visualizations |
 | `results_sbfs/` | Feature selection histories, candidate subsets, and associated results and plots |
-| `OUTPUTS_README.md` | Column-by-column guide to the analysis outputs; retains their original paths |
+| `OUTPUTS_README.md` | Column-by-column guide to the analysis outputs and original execution commands |
 
 **Organization note.** After the experiments were completed, source files, notebooks, and generated outputs were rearranged and some files renamed to improve repository navigation. The analysis code and generated results were preserved. Some scripts and notebooks retain relative paths and filenames from the original layout. To rerun them, restore the relevant original paths in a working copy or adjust the path references. The included results can be inspected directly in the reorganized output directories.
 
