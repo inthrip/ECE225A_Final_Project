@@ -8,22 +8,24 @@
 
 | Path | Contents |
 |---|---|
-| `data/gait-in-neurodegenerative-disease-database-1.0.0/` | Raw PhysioNet files (`.ts` stride series, `subject-description.txt`) |
-| `data/cleaned_data.csv` | Cleaned stride data, one row per stride, produced by `data_cleaning.ipynb` |
-| `data/subject_info.csv` | Per-subject metadata (age, height, weight, gender, gait speed), produced by `code/make_meta.py` |
-| `data_cleaning.ipynb` | Sensor-error checks and subject-by-subject cleaning (hunt20 is removed entirely) |
-| `cleaned_data_load.ipynb` | Example of loading the cleaned data into a dict of per-subject DataFrames |
-| `code/` | Analysis pipeline: features, assumption tests, group comparisons, classifiers, confound check |
-| `code/MLP_ref.ipynb` | Leave-one-out MLP check of whether the features or the model limit accuracy |
-| `feature_exploration/` | Extra analyses reported in the paper: expanded features, gait consistency score, random-forest and SBFS runs (see below) |
-| `results/` | All tables and figures written by the pipeline |
-| `OUTPUTS_README.md` | Column-by-column guide to every file in `results/` |
+| `data/` | Raw PhysioNet recordings, cleaned stride data (`cleaned_data.csv`), and per-subject metadata (`subject_info.csv`) |
+| `data_cleaning_code/` | Sensor-error checks, subject-by-subject cleaning (hunt20 is removed entirely), and an example of loading cleaned data into per-subject DataFrames |
+| `statistical_analysis_code/` | Analysis pipeline: features, assumption tests, group comparisons, classifiers, confound check |
+| `feature_engineering_code/` | Expanded features, gait consistency score, MLP and random-forest experiments, and SBFS runs (see below) |
+| `results_csv/` | Generated feature tables, statistical test results, and classification metrics |
+| `results_figs/` | Generated figures and report visualizations |
+| `results_sbfs/` | Feature selection histories, candidate subsets, and associated results and plots |
+| `OUTPUTS_README.md` | Column-by-column guide to the analysis outputs; retains their original paths |
 
-## Reproducing the results
+**Organization note.** After the experiments were completed, source files, notebooks, and generated outputs were rearranged and some files renamed to improve repository navigation. The analysis code and generated results were preserved. Some scripts and notebooks retain relative paths and filenames from the original layout. To rerun them, restore the relevant original paths in a working copy or adjust the path references. The included results can be inspected directly in the reorganized output directories.
 
-Requires Python 3 with numpy, pandas, scipy, scikit-learn and matplotlib (plus jupyter for the notebooks, and torch for `MLP_ref.ipynb`). Run from the repository root.
+## Original execution workflow
 
-**Data.** Download the PhysioNet database from the link above and place it in `data/gait-in-neurodegenerative-disease-database-1.0.0/`. Step 2 reads its `subject-description.txt`, so the raw files are needed even if `data/cleaned_data.csv` is already present. If `data/cleaned_data.csv` and `data/subject_info.csv` are both supplied, step 3 runs without the raw files.
+Requires Python 3 with numpy, pandas, scipy, scikit-learn and matplotlib (plus jupyter for the notebooks, torch for the MLP experiments, and seaborn, wfdb and joblib for additional analyses).
+
+**Data.** The PhysioNet database is included under `data/`. The original analysis uses `data/gait-in-neurodegenerative-disease-database-1.0.0/`; waveform notebooks use `data/gaitndd/`. Step 2 reads `subject-description.txt`, so the raw files are needed even if `data/cleaned_data.csv` is already present. If `data/cleaned_data.csv` and `data/subject_info.csv` are both supplied, step 3 runs without the raw files.
+
+The following commands document the original workflow, run from the repository root **after restoring the original layout**. They are not intended to run unchanged in the reorganized repository.
 
 ```bash
 # 1. (optional) rebuild data/cleaned_data.csv from the raw files
@@ -32,27 +34,32 @@ jupyter nbconvert --to notebook --execute --inplace data_cleaning.ipynb
 # 2. build the subject metadata used by the confound check
 python code/make_meta.py
 
-# 3. run the full analysis; writes everything to results/
+# 3. run the core statistical analysis; writes outputs to results/
 python code/run_analysis.py
 ```
 
-Step 3 takes a few minutes (about 5 minutes on a two-core machine). Random seeds are fixed, so rerunning gives the same numbers. See `OUTPUTS_README.md` for options and for what each output means.
+For the original workflow, place the cleaning notebooks at the repository root, use `code/` for `statistical_analysis_code/`, and use `feature_exploration/` for `feature_engineering_code/`. The original `results/` directory contains the contents of `results_csv/` and `results_figs/`, along with the `sbfs/` and `sbfs_confounding/` subdirectories now under `results_sbfs/`. Restore any additional original filenames referenced by individual notebooks as needed.
+
+Step 3 originally took a few minutes (about 5 minutes on a two-core machine). Random seeds are fixed in the core pipeline. See `OUTPUTS_README.md` for options and for what each output means.
 
 ## Additional analyses (reported in the paper)
 
-These are not run by `code/run_analysis.py`. They are notebooks and scripts in `feature_exploration/`, and they read the tables written by step 3 (for example `results/subject_features.csv`), so run steps 1 to 3 first. The notebooks use relative paths (`../data`, `../results`), so start Jupyter from inside `feature_exploration/`.
+These are not run by `run_analysis.py`. They are notebooks and scripts in `feature_engineering_code/`, and several read tables written by the core analysis (for example the original `results/subject_features.csv`). Under the original layout, run the core analysis first and start Jupyter from inside `feature_exploration/` so relative paths (`../data`, `../results`) resolve. The numbering below organizes the experiments; not every notebook is required for every result.
 
 | File | Purpose |
 |---|---|
-| `expanded_feature_extraction_55.ipynb` | Builds the expanded feature table (55 candidate features) and writes `results/subject_features_expanded.csv` |
-| `expanded_feature_extraction_updated.ipynb` | A later revision of the extraction notebook; writes the same file |
-| `consistency_periodicity.ipynb` | Gait consistency score and its diagnostic plots (reads `results/subject_features_expanded.csv`) |
-| `waveform_full_corrections.ipynb` | Support-state waveform and contact-quality checks used by the consistency score |
+| `01_expanded_feature_extraction_55.ipynb` | Builds the expanded feature table (55 candidate features) |
+| `02_mlp_feature_testing.ipynb` | Leave-one-out MLP on expanded features |
+| `03_rf_feature_testing.ipynb` | Random-forest experiments on different feature sets |
+| `04_rf_sbfs.ipynb` | Sequential backward floating selection over candidate features; generates candidate and history tables and plots |
+| `05_waveform_full_corrections.ipynb` | Support-state waveform and contact-quality checks |
+| `06_consistency_periodicity.ipynb` | Gait consistency score and diagnostic plots (reads the expanded feature table) |
+| `07_rf_sbfs_confounded.ipynb` | SBFS experiments with covariate adjustment |
+| `08_rf_confounded.ipynb` | Random-forest classification with covariate adjustment |
+| `09_report_boxplots.ipynb` | Feature distribution and adjusted boxplots for the report |
 | `LOOCV_RF.py`, `Confounding.py` | Leave-one-out random forest with fold-local median imputation and fold-local covariate adjustment (modes `none`, `without_gait_speed`, `all`) |
-| `RF_FT.ipynb`, `RF_Confounded.ipynb` | Random-forest runs on different feature sets, without and with the covariate adjustment |
-| `SBFS_RF_LOOCV.ipynb` | Sequential backward floating selection over the expanded features; writes the candidate and history tables and plots |
-| `MLP.py`, `LOOCV_MLP.py`, `MLP_FT.ipynb` | Leave-one-out MLP on the expanded features |
-| `Feature_Minimization.ipynb` | Small-subset experiments |
+| `MLP.py`, `LOOCV_MLP.py` | MLP implementation and leave-one-out evaluation |
+| `XX_MLP_ref.ipynb` | Reference leave-one-out MLP experiment |
 
 ## Main findings
 
